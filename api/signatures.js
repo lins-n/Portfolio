@@ -9,22 +9,15 @@
   Vercel then sets KV_REST_API_URL and KV_REST_API_TOKEN by itself.
 */
 const crypto = require("crypto");
+const redis = require("./_redis");
 
 const LIST = "365:signatures";
 const MOST = 5000; // signatures on the board
 const PER_HOUR = 20; // signatures from one connection, so a group can pass a phone round
 
-function redis() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  const run = async (...command) => {
-    const r = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(command) });
-    const answer = await r.json();
-    if (!r.ok || answer.error) throw new Error(answer.error || r.status);
-    return answer.result;
-  };
-  return {
+function database() {
+  const run = redis();
+  return run && {
     all: () => run("LRANGE", LIST, 0, -1),
     add: (entry) => run("RPUSH", LIST, entry),
     remove: (entry) => run("LREM", LIST, 1, entry),
@@ -59,7 +52,7 @@ function allowed(name) {
 }
 
 module.exports = async function handler(req, res, local) {
-  const store = local || redis();
+  const store = local || database();
   const answer = (status, body) => { res.status(status).json(body); };
   if (!store) return answer(503, { error: "not set up" });
   const body = req.body || {};

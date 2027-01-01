@@ -76,6 +76,10 @@ const Exhibition = () => {
             <button className="x-nx" aria-label="Next photo">
               <svg viewBox="0 0 22 22"><path d="M3 11h16M13 5l6 6-6 6" /></svg>
             </button>
+            <button className="x-like" hidden>
+              <svg viewBox="0 0 22 22"><path d="M11 18.8S3.2 14.3 3.2 8.5A4.2 4.2 0 0 1 11 6.3a4.2 4.2 0 0 1 7.8 2.2c0 5.8-7.8 10.3-7.8 10.3Z" /></svg>
+              <span />
+            </button>
           </div>
           <div className="x-ft">
             <button className="lk x-tall">All photos</button>

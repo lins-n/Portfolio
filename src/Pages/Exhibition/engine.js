@@ -5,6 +5,7 @@
 */
 import { photoUrl } from "./months";
 import mountSound from "./sound";
+import loadLikes from "./likes";
 import { add, load, remove } from "./signatures";
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -114,6 +115,7 @@ export default function mountExhibition(root, YEAR, PEN, favourites) {
     next.setAttribute("aria-label", !end ? "Next photo" : final ? "Sign the board" : month ? "Next month" : "Choose a month");
     if (month === last && at >= pages.length - 3) getBoard();
     pages.forEach((p, i) => p.el.setAttribute("aria-hidden", i !== at));
+    showLike();
   }
 
   function size() {
@@ -146,6 +148,24 @@ export default function mountExhibition(root, YEAR, PEN, favourites) {
     });
     book.style.transform = `translateZ(${-pull * W * 0.38}px) rotateX(${-pull * 5}deg) rotateY(${-turn * FOLD}rad) translate3d(${-(pos + 0.5) * dx}px,0,${dz / 2}px)`;
   }
+
+  /* ── Likes ── */
+
+  const like = $(".x-like"), likeCount = $(".x-like span");
+  let likes;
+  const photoId = () => `${(shots[at].from || MONTHS[month]).folder}-${shots[at].file}`;
+  function showLike() {
+    like.hidden = !likes;
+    if (!likes) return;
+    const id = photoId(), on = likes.liked(id), n = likes.count(id);
+    like.classList.toggle("on", on);
+    like.setAttribute("aria-pressed", on);
+    like.setAttribute("aria-label", `Like this photo. ${n} ${n === 1 ? "like" : "likes"}`);
+    likeCount.textContent = n || "";
+  }
+  on(like, "click", () => likes.toggle(photoId(), () => off.signal.aborted || showLike()));
+  /* without the database there is simply no heart */
+  loadLikes().then((l) => { if (!off.signal.aborted) { likes = l; showLike(); } }, () => {});
 
   function turnTo(n) {
     if (!title.classList.contains("gone")) return reveal();

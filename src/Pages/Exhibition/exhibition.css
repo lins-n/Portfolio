@@ -71,6 +71,13 @@
 .x365 .x-nav button:hover{background:var(--cream);color:var(--deep)}
 .x365 .x-nav button:disabled{opacity:.25;cursor:default;background:none;color:var(--cream)}
 .x365 .x-nav svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.3}
+.x365 .x-nav .x-like{position:relative}
+.x365 .x-nav .x-like[hidden]{display:none}
+.x365 .x-nav .x-like:hover{background:none;color:inherit;border-color:var(--cream)}
+.x365 .x-like svg{transition:fill .2s,stroke .2s,transform .2s}
+.x365 .x-like.on svg{fill:#e5484d;stroke:#e5484d}
+.x365 .x-like:active svg{transform:scale(.82)}
+.x365 .x-like span{position:absolute;left:calc(100% + 10px);font:400 15px/1 var(--sans);color:var(--mute)}
 .x365 .x-ft{margin-top:auto;display:flex;flex-wrap:wrap;column-gap:20px}
 .x365 .x-pan .x-snd{min-width:43px;text-align:left}
 
