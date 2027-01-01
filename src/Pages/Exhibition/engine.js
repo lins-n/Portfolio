@@ -6,6 +6,7 @@
 import { photoUrl } from "./months";
 import mountSound from "./sound";
 import loadLikes from "./likes";
+import mountSky from "./sky";
 import { add, load, remove } from "./signatures";
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -58,6 +59,7 @@ export default function mountExhibition(root, YEAR, PEN, favourites) {
   const pageTitle = document.title;
   const letterLength = $(".x-letter").textContent.length;
   const stopSound = mountSound(root);
+  const stopSky = mountSky($(".x-sky"));
 
   /* listeners, timers and frames all stop together */
   const off = new AbortController();
@@ -521,6 +523,7 @@ export default function mountExhibition(root, YEAR, PEN, favourites) {
     off.abort();
     eye.disconnect();
     stopSound();
+    stopSky();
     document.title = pageTitle;
   };
 }

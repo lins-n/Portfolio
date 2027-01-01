@@ -26,8 +26,14 @@
 @keyframes x365-soft{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
 @keyframes x365-hold{0%,80%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(10px)}}
 
+/* The sky lies behind everything, so each screen is see-through and hides what is under it instead */
+.x365 .x-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.x365 .x-st,.x365 .x-pan{transition:opacity 1.5s ease}
+.x365 .x-ttl:not(.gone)~.x-st,.x365 .x-ttl:not(.gone)~.x-pan{opacity:0;transition:none}
+.x365 .x-open:not(.gone)~.view{opacity:0;transition:none}
+
 /* Introduction */
-.x365 .x-open{position:absolute;inset:0;z-index:10;background:var(--deep);transition:opacity 1.6s ease,visibility 0s 1.6s}
+.x365 .x-open{position:absolute;inset:0;z-index:10;transition:opacity 1.6s ease,visibility 0s 1.6s}
 .x365 .x-open:not(.gone){transition:none}
 .x365 .x-open.gone{opacity:0;visibility:hidden;pointer-events:none}
 .x365 .x-lock,.x365 .x-letter{position:absolute;left:50%;top:46%;translate:-50% -50%}
@@ -50,7 +56,7 @@
 .x365 .x-open .x-snd{position:absolute;right:var(--gut);top:8px}
 
 /* Month title */
-.x365 .x-ttl{position:absolute;inset:0;z-index:6;background:var(--black);display:grid;place-items:center;transition:opacity 1.5s ease,visibility 0s 1.5s;cursor:pointer}
+.x365 .x-ttl{position:absolute;inset:0;z-index:6;display:grid;place-items:center;transition:opacity 1.5s ease,visibility 0s 1.5s;cursor:pointer}
 .x365 .x-ttl.gone{opacity:0;visibility:hidden}
 .x365 .x-ttl h2{position:relative;font:400 clamp(40px,6.2vw,96px)/1 var(--caps);letter-spacing:.01em;white-space:nowrap;animation:x365-hold 4.3s ease both}
 .x365 .x-ttl b{display:inline-block;font-weight:400;animation:x365-soft 1.5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*75ms)}
@@ -59,13 +65,13 @@
 
 /* Exhibition */
 .x365 .x-gal{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,370px)}
-.x365 .x-st{position:relative;overflow:hidden;background:var(--black);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.x365 .x-st{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .x365 .x-wr{position:absolute;inset:0;perspective:1600px;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .x365 .x-bk{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .x365 .x-pg{position:absolute;left:0;top:0;transform-origin:0 0;background:#fbf9f5;cursor:pointer}
 .x365 .x-pg img{pointer-events:none;background:#15100c}
 .x365 .x-pg::after{content:"";position:absolute;inset:0;background:#0d0805;opacity:var(--sh,0);pointer-events:none}
-.x365 .x-pan{background:var(--black);padding:var(--gut);display:flex;flex-direction:column}
+.x365 .x-pan{padding:var(--gut);display:flex;flex-direction:column}
 .x365 .x-nav{display:flex;gap:10px}
 .x365 .x-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #6b5444;display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s}
 .x365 .x-nav button:hover{background:var(--cream);color:var(--deep)}
@@ -82,10 +88,10 @@
 .x365 .x-pan .x-snd{min-width:43px;text-align:left}
 
 /* All photos */
-.x365 .x-all{overflow-y:auto;background:var(--deep)}
+.x365 .x-all{overflow-y:auto}
 .x365 .x-top{position:fixed;z-index:4;left:0;right:0;top:0;padding:8px var(--gut);display:flex;justify-content:space-between;pointer-events:none}
 .x365 .x-top button{pointer-events:auto}
-.x365 .x-all .x-top{align-items:center;background:var(--deep)}
+.x365 .x-all .x-top{align-items:center;background:linear-gradient(var(--black) 65%,transparent)}
 .x365 .x-all .x-top h2{transition:opacity .25s;font:400 19px/1 var(--sans);letter-spacing:-.01em}
 .x365 .x-all .x-top .lk{min-width:70px;text-align:left}
 .x365 .x-all .x-top .x-amon{text-align:right}
@@ -108,7 +114,7 @@
 .x365 .x-zoom svg{width:14px;stroke:currentColor;stroke-width:1.3}
 
 /* Months */
-.x365 .x-mon{overflow-x:auto;overflow-y:hidden;background:var(--deep);scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;cursor:grab}
+.x365 .x-mon{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;cursor:grab}
 .x365 .x-mon::-webkit-scrollbar{display:none}
 .x365 .x-mon.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .x365 .x-trk{position:relative;height:100%}

@@ -45,6 +45,7 @@ const Exhibition = () => {
 
   return (
     <div className="x365" ref={root}>
+      <canvas className="x-sky" aria-hidden="true" />
       <div className="x-open" role="dialog" aria-label="Introduction">
         <h1 className="x-sr">Three hundred and sixty-five, 2026</h1>
         <p className="x-sr">{LETTER}</p>
