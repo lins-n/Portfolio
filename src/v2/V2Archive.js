@@ -226,6 +226,48 @@ const V2Archive = () => {
             </Link>
           </motion.div>
 
+          {/* 365 exhibition */}
+          <motion.div
+            className="mb-2.5"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true }}
+          >
+            <Link
+              to="/365"
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center p-6 md:p-10 lg:p-14 overflow-hidden"
+              style={{ background: "#111111", textDecoration: "none" }}
+            >
+              <div className="lg:col-span-6">
+                <h3
+                  className="font-grotesk text-[#ebebeb]"
+                  style={{ fontSize: "clamp(4.5rem, 11vw, 10rem)", fontWeight: 600, lineHeight: 0.85, letterSpacing: "-0.04em" }}
+                >
+                  365
+                </h3>
+                <p className="font-grotesk mt-6" style={{ color: "#999", fontWeight: 300, fontSize: "1rem", lineHeight: 1.7, maxWidth: "24rem" }}>
+                  I took a photo every day of 2026. These are the ones I kept coming back to.
+                </p>
+                <span className="inline-block mt-8 pb-1 font-grotesk text-base text-[#ebebeb] border-b border-[#6757d4] group-hover:text-[#8f82e8] transition-colors duration-200">
+                  Enter the exhibition
+                </span>
+              </div>
+              <div className="lg:col-span-6 grid grid-cols-3 gap-2.5">
+                {["02", "22", "12"].map((day) => (
+                  <div key={day} className="overflow-hidden" style={{ aspectRatio: "3 / 4" }}>
+                    <img
+                      src={`/exhibition/01/${day}-s.webp`}
+                      alt=""
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Link>
+          </motion.div>
+
           {/* Grid */}
           <div className="columns-2 md:columns-3 lg:columns-4 gap-2.5">
             {shown.map((src, i) => (

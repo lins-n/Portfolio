@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import V2Nav from "../v2/V2Nav";
 
 const ALL_PHOTOS = [
@@ -380,6 +381,12 @@ const Photography = () => {
                 >
                   {ALL_PHOTOS.length} photos
                 </p>
+                <Link
+                  to="/365"
+                  className="inline-block mt-6 pb-1 font-grotesk text-base text-[#ebebeb] border-b border-[#6757d4] hover:text-[#8f82e8] transition-colors duration-200"
+                >
+                  See the 365 exhibition
+                </Link>
               </motion.div>
             </div>
           </div>

@@ -6,6 +6,7 @@ import ScrollToTop from "./ScrollToTop";
 const DesignProject = lazy(() => import("./Pages/DesignProject"));
 const Piktr         = lazy(() => import("./Pages/Piktr"));
 const Photography   = lazy(() => import("./Pages/Photography"));
+const Exhibition    = lazy(() => import("./Pages/Exhibition"));
 const Siscode       = lazy(() => import("./Pages/Siscode"));
 const Bitsy         = lazy(() => import("./Pages/Bitsy"));
 const Sporty        = lazy(() => import("./Pages/Sporty"));
@@ -27,6 +28,7 @@ function App() {
           <Route path="/design"          element={<DesignProject />} />
           <Route path="ui/piktr"         element={<Piktr />} />
           <Route path="/photography"     element={<Photography />} />
+          <Route path="/365"             element={<Exhibition />} />
           <Route path="/design/siscode"  element={<Siscode />} />
           <Route path="design/sporty"    element={<Sporty />} />
           <Route path="design/baron"     element={<Baron />} />
